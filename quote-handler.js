@@ -26,6 +26,8 @@ function parseRequest(req){
   bb.on("field",(name,value)=>{if(FIELDS.includes(name))fields[name]=value});
   bb.on("file",(name,stream,info)=>{
    if(name!=="fotos"&&name!=="videos"){stream.resume();return}
+   // Campos de upload opcionais vazios não são arquivos.
+   if(!info.filename){stream.resume();return}
    const chunks=[];let length=0;
    if(name==="fotos"&&!["image/jpeg","image/png"].includes(info.mimeType)){fail(new Error("Use apenas fotos JPG ou PNG."));stream.resume();return}
    if(name==="videos"&&!VIDEO_TYPES.includes(info.mimeType)){fail(new Error("Use apenas vídeos MP4, MOV ou WebM."));stream.resume();return}
